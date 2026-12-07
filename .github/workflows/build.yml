@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
 
       - name: Prepare web app and Capacitor
         run: |
@@ -53,3 +53,4 @@ jobs:
         with:
           name: fenerbahce-2027-aab
           path: android/app/build/outputs/bundle/release/*.aab
+
