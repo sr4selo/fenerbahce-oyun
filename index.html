@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fenerbahçe 2026–2027 Trendyol Süper Lig Şampiyonluk Simülasyonu</title>
+  <style>
+    :root {
+      --fb-navy: #071936;
+      --fb-navy-mid: #0d254c;
+      --fb-card: #102b56;
+      --fb-yellow: #ffed00;
+      --fb-gold: #f5b800;
+      --gs-red: #a90432;
+      --gs-yellow: #fdb912;
+      --text-main: #f4f7fb;
+      --text-muted: #9fb4d6;
+      --border-soft: rgba(255, 255, 255, 0.14);
+      --pitch-green: #166534;
+      --pitch-light: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #071936;
+      background-image: radial-gradient(circle at top, #0f2d5e 0%, #071936 72%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #051126 0%, #0b244b 60%, #13366e 100%);
+      border-bottom: 3px solid var(--fb-yellow);
+      padding: 11px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: conic-gradient(#071936 0deg 180deg, #ffed00 180deg 360deg);
+      border: 2px solid var(--fb-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px #000000;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--fb-yellow);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .race-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 17, 38, 0.85);
+      border: 1px solid rgba(255, 237, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .race-fb { color: var(--fb-yellow); }
+    .race-gs { color: #ff9f43; }
+
+    .sound-btn {
+      background: rgba(255, 237, 0, 0.14);
+      border: 1px solid rgba(255, 237, 0, 0.45);
+      color: var(--fb-yellow);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sound-btn.muted {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 10px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16, 43, 86, 0.95) 0%, rgba(9, 27, 58, 0.98) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--fb-yellow);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 237, 0, 0.16);
+      color: var(--fb-yellow);
+      border: 1px solid rgba(255, 237, 0, 0.35);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    select.control-select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 237, 0, 0.38);
+      background: #071936;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .venue-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .venue-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #071936;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .venue-btn.active {
+      background: var(--fb-yellow);
+      color: var(--fb-navy);
+      border-color: var(--fb-yellow);
+      box-shadow: 0 4px 12px rgba(255, 237, 0, 0.28);
+    }
+
+    .match-banner {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(5, 17, 38, 0.78);
+      border: 1px dashed rgba(255, 237, 0, 0.35);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pitch-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid var(--border-soft);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      background: rgba(255, 237, 0, 0.2);
+      border-color: var(--fb-yellow);
+    }
+
+    .pitch {
+      position: relative;
+      background: repeating-linear-gradient(
+        0deg,
+        var(--pitch-green) 0px,
+        var(--pitch-green) 38px,
+        var(--pitch-light) 38px,
+        var(--pitch-light) 76px
+      );
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.45);
+      width: 100%;
+    }
+
+    .pitch::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .pitch::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .pitch-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .slot-card {
+      background: rgba(7, 25, 54, 0.94);
+      border: 1.5px solid var(--fb-yellow);
+      border-radius: 9px;
+      padding: 5px 4px 6px;
+      flex: 1 1 0;
+      max-width: 24.2%;
+      min-width: 0;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .slot-card.gk,
+    .slot-card.st {
+      max-width: 36%;
+    }
+
+    .slot-card.gk {
+      border-color: #38bdf8;
+    }
+
+    .slot-pos {
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: var(--fb-yellow);
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-card.gk .slot-pos {
+      color: #38bdf8;
+    }
+
+    .slot-select {
+      width: 100%;
+      background: #0d254c;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 4px 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .start-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--fb-yellow) 0%, #f5b800 100%);
+      color: var(--fb-navy);
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 237, 0, 0.32);
+    }
+
+    .start-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .sim-box {
+      display: none;
+      margin-top: 12px;
+      background: #051126;
+      border: 1.5px solid var(--fb-yellow);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .sim-box.active {
+      display: block;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0b244b 0%, #13366e 100%);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 237, 0, 0.3);
+    }
+
+    .sb-team {
+      font-weight: 900;
+      font-size: 0.84rem;
+      word-break: break-word;
+    }
+
+    .sb-score {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--fb-yellow);
+      letter-spacing: 1.5px;
+    }
+
+    .sb-clock {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .live-table-bar {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, rgba(11, 36, 75, 0.95) 0%, rgba(22, 56, 112, 0.95) 100%);
+      border: 1px solid rgba(255, 237, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .live-table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      margin-right: 4px;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .live-table-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .live-pos-card {
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .live-pos-card.fb-card {
+      background: rgba(255, 237, 0, 0.16);
+      border: 1px solid rgba(255, 237, 0, 0.45);
+      color: var(--fb-yellow);
+    }
+
+    .live-pos-card.gs-card {
+      background: rgba(169, 4, 50, 0.3);
+      border: 1px solid rgba(253, 185, 18, 0.45);
+      color: #ffd166;
+    }
+
+    .live-pos-card.leader {
+      transform: scale(1.015);
+      box-shadow: 0 0 12px rgba(255, 237, 0, 0.22);
+    }
+
+    .parallel-bar {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(169, 4, 50, 0.28);
+      border: 1px solid rgba(253, 185, 18, 0.38);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      gap: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+      background: rgba(13, 37, 76, 0.75);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .stat-cell span {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-cell strong {
+      font-size: 0.74rem;
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .speed-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 9px 0;
+      flex-wrap: wrap;
+    }
+
+    .speed-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .speed-btn {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: #0d254c;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--fb-yellow);
+      color: var(--fb-navy);
+      border-color: var(--fb-yellow);
+    }
+
+    .feed {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+
+    .feed-item {
+      background: rgba(16, 43, 86, 0.8);
+      border-left: 3px solid var(--text-muted);
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .feed-item.goal-fb {
+      border-left-color: var(--fb-yellow);
+      background: rgba(255, 237, 0, 0.15);
+    }
+
+    .feed-item.goal-opp {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .feed-item.gs-news {
+      border-left-color: #fdb912;
+      background: rgba(169, 4, 50, 0.25);
+    }
+
+    .feed-item.var-drama {
+      border-left-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .feed-min {
+      font-weight: 900;
+      color: var(--fb-yellow);
+      margin-right: 5px;
+    }
+
+    .result-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .result-banner.champ {
+      display: block;
+      background: linear-gradient(135deg, #071936 0%, #1d4ed8 52%, #f5b800 100%);
+      border: 2px solid var(--fb-yellow);
+      color: #ffffff;
+    }
+
+    .result-banner.heartbreak {
+      display: block;
+      background: linear-gradient(135deg, #450a0a 0%, #881337 100%);
+      border: 2px solid #fdb912;
+      color: #ffffff;
+    }
+
+    .result-banner h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .result-banner p {
+      font-size: 0.82rem;
+    }
+
+    /* Şampiyonluk Gazete Manşeti */
+    .newspaper-card {
+      margin-top: 12px;
+      background: #f5efe0;
+      color: #141414;
+      border: 3px double #1a1a1a;
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .np-masthead {
+      border-top: 2px solid #141414;
+      border-bottom: 3px solid #141414;
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .np-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 1px;
+      margin: 6px 0 2px;
+      color: #071936;
+    }
+
+    .np-kicker {
+      background: #071936;
+      color: #ffed00;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-align: center;
+      padding: 3px 6px;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .np-headline {
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.18;
+      text-align: center;
+      color: #111111;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #888;
+      padding-bottom: 6px;
+    }
+
+    .np-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: #222222;
+    }
+
+    @media (max-width: 480px) {
+      .np-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .np-box {
+      background: rgba(7, 25, 54, 0.08);
+      border-left: 3px solid #071936;
+      padding: 6px 7px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.69rem;
+    }
+
+    table.standings {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+
+    table.standings th,
+    table.standings td {
+      padding: 6px 2px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table.standings th {
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    table.standings th.col-rank,
+    table.standings td.col-rank {
+      width: 22px;
+    }
+
+    table.standings th.team-col,
+    table.standings td.team-col {
+      width: auto;
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 4px;
+    }
+
+    table.standings th.col-stat,
+    table.standings td.col-stat {
+      width: 24px;
+    }
+
+    table.standings th.col-av,
+    table.standings td.col-av {
+      width: 30px;
+    }
+
+    table.standings th.col-pts,
+    table.standings td.col-pts {
+      width: 28px;
+      font-weight: 900;
+    }
+
+    tr.row-fb {
+      background: rgba(255, 237, 0, 0.17);
+      color: var(--fb-yellow);
+      font-weight: 900;
+    }
+
+    tr.row-gs {
+      background: rgba(169, 4, 50, 0.24);
+      color: #ffd166;
+      font-weight: 800;
+    }
+
+    tr.row-rel {
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 24, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #270713 0%, #520c1f 55%, #091b3a 100%);
+      border: 2px solid #fdb912;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
+      animation: popIn 0.25s ease;
+    }
+
+    .modal-icon {
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #ffed00;
+      margin-bottom: 8px;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      background: rgba(253, 185, 18, 0.18);
+      border: 1px solid rgba(253, 185, 18, 0.45);
+      color: #fdb912;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.84rem;
+      color: #f4f7fb;
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+
+    .retry-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffed00 0%, #f5b800 100%);
+      color: #071936;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 237, 0, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="modal-backdrop" id="heartbreakModal">
+    <div class="modal-card">
+      <div class="modal-icon">💔</div>
+      <div class="modal-title">Son Hafta Şampiyonluğu Kaybettin!</div>
+      <div class="modal-tag" id="modalScenarioTag">Senaryo</div>
+      <div class="modal-subtitle" id="modalSubtitle"></div>
+      <button type="button" class="retry-btn" id="btnModalRetry">TEKRAR DENE</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="crest">FB</div>
+        <div class="brand-text">
+          <h1>FENERBAHÇE ŞAMPİYONLUK SİMÜLASYONU</h1>
+          <p>2026–2027 Trendyol Süper Lig • 34. Hafta Finali</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="race-pill">
+          <span class="race-fb" id="headerFbPts">1. Fenerbahçe: 82 P</span>
+          <span>|</span>
+          <span class="race-gs" id="headerGsPts">2. Galatasaray: 81 P</span>
+        </div>
+        <button type="button" class="sound-btn" id="btnToggleSound">🔊 Ses Açık</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="card">
+        <div class="card-title">
+          <span>1. Son Hafta Rakip &amp; Saha Seçimi</span>
+          <span class="badge">34. HAFTA</span>
+        </div>
+
+        <div class="setup-grid">
+          <div>
+            <label class="field-label" for="opponentSelect">Son Hafta Rakibi</label>
+            <select id="opponentSelect" class="control-select"></select>
+          </div>
+          <div>
+            <label class="field-label">Maç Sahası</label>
+            <div class="venue-toggle">
+              <button type="button" id="btnHome" class="venue-btn active">EV SAHİBİ</button>
+              <button type="button" id="btnAway" class="venue-btn">DEPLASMAN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-banner" id="matchSummary"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. İlk 11 Taktik Tahtası (4-2-3-1)</span>
+          <div class="pitch-actions">
+            <button type="button" class="mini-btn" id="btnRandomLineup">Rastgele Kadro</button>
+            <button type="button" class="mini-btn" id="btnResetLineup">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="pitch" id="pitchBoard"></div>
+
+        <button type="button" class="start-btn" id="btnStartSim">
+          SON HAFTA MAÇINI BAŞLAT
+        </button>
+
+        <div class="sim-box" id="simBox">
+          <div class="scoreboard">
+            <div class="sb-team" id="sbHomeName">FENERBAHÇE</div>
+            <div>
+              <div class="sb-score" id="sbScore">0 - 0</div>
+              <div class="sb-clock" id="sbClock">0'</div>
+            </div>
+            <div class="sb-team" id="sbAwayName">RAKİP</div>
+          </div>
+
+          <div class="live-table-bar">
+            <div class="live-table-header">
+              <span><span class="live-dot"></span>ANLIK CANLI PUAN DURUMU</span>
+              <span id="liveLeaderTag">LİDER: FENERBAHÇE</span>
+            </div>
+            <div class="live-table-rows" id="liveTableRows">
+              <div class="live-pos-card fb-card leader">
+                <span>1. Fenerbahçe</span>
+                <span>83 P</span>
+              </div>
+              <div class="live-pos-card gs-card">
+                <span>2. Galatasaray</span>
+                <span>82 P</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="parallel-bar" id="parallelBar">
+            <span id="gsMatchLabel">RAMS Park (Canlı): Galatasaray - Çorum FK</span>
+            <span id="gsLiveScore">0 - 0</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-cell"><span>TOPLA OYNAMA</span><strong id="statPoss">%50 - %50</strong></div>
+            <div class="stat-cell"><span>ŞUT</span><strong id="statShots">0 - 0</strong></div>
+            <div class="stat-cell"><span>İSABETLİ</span><strong id="statOnTarget">0 - 0</strong></div>
+            <div class="stat-cell"><span>KORNER</span><strong id="statCorners">0 - 0</strong></div>
+            <div class="stat-cell"><span>xG</span><strong id="statXg">0.00 - 0.00</strong></div>
+          </div>
+
+          <div class="speed-controls">
+            <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">Anlatım Hızı:</span>
+            <div class="speed-btns">
+              <button type="button" class="speed-btn active" data-speed="1100">Yavaş</button>
+              <button type="button" class="speed-btn" data-speed="620">Normal</button>
+              <button type="button" class="speed-btn" data-speed="260">Hızlı</button>
+            </div>
+          </div>
+
+          <div class="feed" id="eventFeed"></div>
+          <div class="result-banner" id="resultBanner"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <div class="card-title">
+          <span>Trendyol Süper Lig Puan Durumu</span>
+          <span class="badge" id="tableWeekBadge">33. Hafta Sonu</span>
+        </div>
+        <table class="standings">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="team-col">Takım</th>
+              <th class="col-stat">O</th>
+              <th class="col-stat">G</th>
+              <th class="col-stat">B</th>
+              <th class="col-stat">M</th>
+              <th class="col-av">AV</th>
+              <th class="col-pts">P</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const BASE_TABLE = [
+        { id: "fb", name: "Fenerbahçe", p: 33, w: 26, d: 4, l: 3, gf: 79, ga: 24, pts: 82 },
+        { id: "gs", name: "Galatasaray", p: 33, w: 25, d: 6, l: 2, gf: 76, ga: 25, pts: 81 },
+        { id: "bjk", name: "Beşiktaş", p: 33, w: 20, d: 6, l: 7, gf: 58, ga: 33, pts: 66 },
+        { id: "ts", name: "Trabzonspor", p: 33, w: 18, d: 7, l: 8, gf: 54, ga: 36, pts: 61 },
+        { id: "goz", name: "Göztepe", p: 33, w: 16, d: 8, l: 9, gf: 49, ga: 37, pts: 56 },
+        { id: "bas", name: "RAMS Başakşehir", p: 33, w: 15, d: 8, l: 10, gf: 48, ga: 39, pts: 53 },
+        { id: "sam", name: "Samsunspor", p: 33, w: 14, d: 8, l: 11, gf: 43, ga: 40, pts: 50 },
+        { id: "eyp", name: "ikas Eyüpspor", p: 33, w: 13, d: 8, l: 12, gf: 42, ga: 41, pts: 47 },
+        { id: "kmp", name: "Kasımpaşa", p: 33, w: 11, d: 11, l: 11, gf: 44, ga: 46, pts: 44 },
+        { id: "riz", name: "Çaykur Rizespor", p: 33, w: 12, d: 6, l: 15, gf: 40, ga: 47, pts: 42 },
+        { id: "gfk", name: "Gaziantep FK", p: 33, w: 11, d: 8, l: 14, gf: 39, ga: 46, pts: 41 },
+        { id: "aln", name: "Corendon Alanyaspor", p: 33, w: 10, d: 10, l: 13, gf: 37, ga: 43, pts: 40 },
+        { id: "kon", name: "TÜMOSAN Konyaspor", p: 33, w: 9, d: 9, l: 15, gf: 34, ga: 47, pts: 36 },
+        { id: "koc", name: "Kocaelispor", p: 33, w: 8, d: 8, l: 17, gf: 32, ga: 50, pts: 32 },
+        { id: "erz", name: "Erzurumspor FK", p: 33, w: 8, d: 7, l: 18, gf: 31, ga: 51, pts: 31 },
+        { id: "cor", name: "Çorum FK", p: 33, w: 7, d: 8, l: 18, gf: 30, ga: 52, pts: 29 },
+        { id: "gen", name: "Gençlerbirliği", p: 33, w: 6, d: 7, l: 20, gf: 27, ga: 54, pts: 25 },
+        { id: "amd", name: "Amed Sportif Faaliyetler", p: 33, w: 5, d: 7, l: 21, gf: 25, ga: 57, pts: 22 }
+      ];
+
+      // Şampiyon yapan doğru 11 isimleri en üstte olmayacak şekilde karıştırılmış liste sıraları
+      const SQUAD_POOL = {
+        GK: ["Mert Günok", "Ederson", "Tarık Çetin"],
+        RB: ["Nélson Semedo", "Ognjen Mimović", "Mert Müldür"],
+        RCB: ["Nathan Aké", "Milan Škriniar", "Yiğit Efe Demir"],
+        LCB: ["Jayden Oosterwolde", "Nathan Aké", "Kojo Peprah Oppong"],
+        LB: ["Levent Mercan", "Archie Brown", "Jayden Oosterwolde"],
+        CDM: ["İsmail Yüksek", "Bartuğ Elmaz", "N'Golo Kanté"],
+        CM: ["Mert Hakan Yandaş", "Mattéo Guendouzi", "İsmail Yüksek"],
+        CAM: ["İrfan Can Kahveci", "Mert Hakan Yandaş", "Marco Asensio"],
+        RW: ["Oğuz Aydın", "Mason Greenwood", "İrfan Can Kahveci"],
+        LW: ["Kerem Aktürkoğlu", "Amara Diouf", "Dorgeles Nene"],
+        ST: ["Vedat Muriqi", "Kerem Aktürkoğlu", "Romelu Lukaku"]
+      };
+
+      const WINNING_LINEUP = {
+        GK: "Ederson",
+        RB: "Mert Müldür",
+        RCB: "Milan Škriniar",
+        LCB: "Kojo Peprah Oppong",
+        LB: "Archie Brown",
+        CDM: "N'Golo Kanté",
+        CM: "Mattéo Guendouzi",
+        CAM: "Marco Asensio",
+        RW: "Mason Greenwood",
+        LW: "Dorgeles Nene",
+        ST: "Romelu Lukaku"
+      };
+
+      const INITIAL_LINEUP = {
+        GK: "Mert Günok",
+        RB: "Nélson Semedo",
+        RCB: "Nathan Aké",
+        LCB: "Jayden Oosterwolde",
+        LB: "Levent Mercan",
+        CDM: "İsmail Yüksek",
+        CM: "Mert Hakan Yandaş",
+        CAM: "İrfan Can Kahveci",
+        RW: "Oğuz Aydın",
+        LW: "Kerem Aktürkoğlu",
+        ST: "Vedat Muriqi"
+      };
+
+      const PITCH_ROWS = [
+        [{ key: "ST", label: "FORVET", cls: "st" }],
+        [
+          { key: "LW", label: "SOL KANAT", cls: "" },
+          { key: "CAM", label: "ON NUMARA", cls: "" },
+          { key: "RW", label: "SAĞ KANAT", cls: "" }
+        ],
+        [
+          { key: "CDM", label: "ÖN LİBERO", cls: "" },
+          { key: "CM", label: "ORTA SAHA", cls: "" }
+        ],
+        [
+          { key: "LB", label: "SOL BEK", cls: "" },
+          { key: "LCB", label: "SOL STOPER", cls: "" },
+          { key: "RCB", label: "SAĞ STOPER", cls: "" },
+          { key: "RB", label: "SAĞ BEK", cls: "" }
+        ],
+        [{ key: "GK", label: "KALECİ", cls: "gk" }]
+      ];
+
+      let state = {
+        opponentId: "bjk",
+        gsOpponentId: "cor",
+        isAway: false,
+        lineup: Object.assign({}, INITIAL_LINEUP),
+        speedMs: 1100,
+        timer: null,
+        running: false,
+        soundOn: true,
+        audioCtx: null
+      };
+
+      // Web Audio API ile Harici Dosya Gerektirmeyen Stadyum & Hakem Ses Motoru
+      function getAudioContext() {
+        if (!state.soundOn) return null;
+        try {
+          if (!state.audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) state.audioCtx = new Ctx();
+          }
+          if (state.audioCtx && state.audioCtx.state === "suspended") {
+            state.audioCtx.resume();
+          }
+          return state.audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playWhistle(isFullTime) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const blasts = isFullTime ? [0, 0.28, 0.58] : [0];
+        blasts.forEach(function (offset, idx) {
+          const dur = isFullTime && idx === 2 ? 0.55 : 0.22;
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          const gain = ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(2850, now + offset);
+          osc.frequency.linearRampToValueAtTime(2980, now + offset + dur * 0.5);
+
+          // Hakem düdüğü bilye titreşimi
+          lfo.type = "sine";
+          lfo.frequency.setValueAtTime(42, now + offset);
+          lfoGain.gain.setValueAtTime(95, now + offset);
+
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.14, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + offset);
+          lfo.start(now + offset);
+          osc.stop(now + offset + dur + 0.02);
+          lfo.stop(now + offset + dur + 0.02);
+        });
+      }
+
+      function playStadiumRoar(durationSec, peakGain) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * durationSec);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.85;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(520, now);
+        filter.Q.setValueAtTime(0.75, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        noise.start(now);
+        noise.stop(now + durationSec + 0.02);
+      }
+
+      function playGlitchStaticSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.45);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (i % 120 < 60 ? 0.9 : 0.2);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.setValueAtTime(900, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.47);
+      }
+
+      function playFbGoalSound() {
+        playStadiumRoar(1.45, 0.22);
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function (freq, i) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.001, now + i * 0.09);
+          gain.gain.linearRampToValueAtTime(0.11, now + i * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.34);
+        });
+      }
+
+      function playHeartbreakSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [293.66, 261.63, 220.0, 174.61];
+        notes.forEach(function (freq, i) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now + i * 0.18);
+          gain.gain.setValueAtTime(0.001, now + i * 0.18);
+          gain.gain.linearRampToValueAtTime(0.08, now + i * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.18);
+          osc.stop(now + i * 0.18 + 0.44);
+        });
+      }
+
+      const opponentSelect = document.getElementById("opponentSelect");
+      const btnHome = document.getElementById("btnHome");
+      const btnAway = document.getElementById("btnAway");
+      const matchSummary = document.getElementById("matchSummary");
+      const pitchBoard = document.getElementById("pitchBoard");
+      const standingsBody = document.getElementById("standingsBody");
+      const tableWeekBadge = document.getElementById("tableWeekBadge");
+      const btnStartSim = document.getElementById("btnStartSim");
+      const simBox = document.getElementById("simBox");
+      const sbHomeName = document.getElementById("sbHomeName");
+      const sbAwayName = document.getElementById("sbAwayName");
+      const sbScore = document.getElementById("sbScore");
+      const sbClock = document.getElementById("sbClock");
+      const liveLeaderTag = document.getElementById("liveLeaderTag");
+      const liveTableRows = document.getElementById("liveTableRows");
+      const parallelBar = document.getElementById("parallelBar");
+      const gsMatchLabel = document.getElementById("gsMatchLabel");
+      const gsLiveScore = document.getElementById("gsLiveScore");
+      const statPoss = document.getElementById("statPoss");
+      const statShots = document.getElementById("statShots");
+      const statOnTarget = document.getElementById("statOnTarget");
+      const statCorners = document.getElementById("statCorners");
+      const statXg = document.getElementById("statXg");
+      const eventFeed = document.getElementById("eventFeed");
+      const resultBanner = document.getElementById("resultBanner");
+      const headerFbPts = document.getElementById("headerFbPts");
+      const headerGsPts = document.getElementById("headerGsPts");
+      const heartbreakModal = document.getElementById("heartbreakModal");
+      const modalScenarioTag = document.getElementById("modalScenarioTag");
+      const modalSubtitle = document.getElementById("modalSubtitle");
+      const btnModalRetry = document.getElementById("btnModalRetry");
+      const btnToggleSound = document.getElementById("btnToggleSound");
+
+      function updateLiveStandingsBar(fbGoals, oppGoals, gsGoals, isDirectDerby, gsOppGoalsOverride) {
+        const gsOppGoals = typeof gsOppGoalsOverride === "number" ? gsOppGoalsOverride : 0;
+        let fbLivePts = 82;
+        let gsLivePts = 81;
+
+        if (isDirectDerby) {
+          if (fbGoals > oppGoals) {
+            fbLivePts += 3;
+          } else if (fbGoals === oppGoals) {
+            fbLivePts += 1;
+            gsLivePts += 1;
+          } else {
+            gsLivePts += 3;
+          }
+        } else {
+          if (fbGoals > oppGoals) fbLivePts += 3;
+          else if (fbGoals === oppGoals) fbLivePts += 1;
+
+          if (gsGoals > gsOppGoals) gsLivePts += 3;
+          else if (gsGoals === gsOppGoals) gsLivePts += 1;
+        }
+
+        const fbIsFirst = fbLivePts >= gsLivePts;
+        liveLeaderTag.textContent = fbIsFirst ? "LİDER: FENERBAHÇE" : "LİDER: GALATASARAY";
+
+        if (fbIsFirst) {
+          liveTableRows.innerHTML =
+            "<div class=\"live-pos-card fb-card leader\"><span>1. Fenerbahçe</span><span>" + fbLivePts + " P</span></div>" +
+            "<div class=\"live-pos-card gs-card\"><span>2. Galatasaray</span><span>" + gsLivePts + " P</span></div>";
+        } else {
+          liveTableRows.innerHTML =
+            "<div class=\"live-pos-card gs-card leader\"><span>1. Galatasaray</span><span>" + gsLivePts + " P</span></div>" +
+            "<div class=\"live-pos-card fb-card\"><span>2. Fenerbahçe</span><span>" + fbLivePts + " P</span></div>";
+        }
+      }
+
+      function syncGsOpponent() {
+        if (state.opponentId === "gs") {
+          state.gsOpponentId = null;
+          return;
+        }
+        if (state.opponentId === "cor") {
+          state.gsOpponentId = "gen";
+          return;
+        }
+        state.gsOpponentId = "cor";
+      }
+
+      function renderOpponents() {
+        opponentSelect.innerHTML = "";
+        BASE_TABLE.filter(function (t) { return t.id !== "fb"; }).forEach(function (team) {
+          const opt = document.createElement("option");
+          opt.value = team.id;
+          opt.textContent = team.name + " (" + team.pts + " P)";
+          if (team.id === state.opponentId) opt.selected = true;
+          opponentSelect.appendChild(opt);
+        });
+      }
+
+      function updateMatchBanner() {
+        syncGsOpponent();
+        const opp = BASE_TABLE.find(function (t) { return t.id === state.opponentId; });
+        btnHome.classList.toggle("active", !state.isAway);
+        btnAway.classList.toggle("active", state.isAway);
+
+        if (state.opponentId === "gs") {
+          const derbyVenueText = state.isAway
+            ? "Galatasaray vs Fenerbahçe (RAMS Park • Şampiyonluk Finali)"
+            : "Fenerbahçe vs Galatasaray (Ülker Stadyumu • Şampiyonluk Finali)";
+
+          matchSummary.innerHTML =
+            "<span><strong>34. Hafta Dev Derbi:</strong> " + derbyVenueText + "</span>" +
+            "<span style=\"color:var(--fb-yellow);font-weight:700;\">Doğrudan Şampiyonluk Maçı</span>";
+
+          parallelBar.style.display = "none";
+          return;
+        }
+
+        const gsOpp = BASE_TABLE.find(function (t) { return t.id === state.gsOpponentId; });
+        const fixtureText = state.isAway
+          ? opp.name + " vs Fenerbahçe (Deplasman)"
+          : "Fenerbahçe vs " + opp.name + " (Ülker Stadyumu)";
+
+        matchSummary.innerHTML =
+          "<span><strong>34. Hafta:</strong> " + fixtureText + "</span>" +
+          "<span style=\"color:var(--fb-yellow);font-weight:700;\">Paralel: Galatasaray - " + gsOpp.name + "</span>";
+
+        parallelBar.style.display = "flex";
+        gsMatchLabel.textContent = "RAMS Park (Canlı): Galatasaray - " + gsOpp.name;
+      }
+
+      function renderPitch() {
+        pitchBoard.innerHTML = "";
+        PITCH_ROWS.forEach(function (row) {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "pitch-row";
+
+          row.forEach(function (slot) {
+            const card = document.createElement("div");
+            card.className = "slot-card " + slot.cls;
+
+            const posEl = document.createElement("div");
+            posEl.className = "slot-pos";
+            posEl.textContent = slot.label;
+
+            const sel = document.createElement("select");
+            sel.className = "slot-select";
+            sel.dataset.pos = slot.key;
+
+            SQUAD_POOL[slot.key].forEach(function (player) {
+              const opt = document.createElement("option");
+              opt.value = player;
+              opt.textContent = player;
+              if (state.lineup[slot.key] === player) opt.selected = true;
+              sel.appendChild(opt);
+            });
+
+            sel.addEventListener("change", function (e) {
+              const chosen = e.target.value;
+              const previous = state.lineup[slot.key];
+              Object.keys(state.lineup).forEach(function (k) {
+                if (k !== slot.key && state.lineup[k] === chosen) {
+                  state.lineup[k] = previous;
+                }
+              });
+              state.lineup[slot.key] = chosen;
+              renderPitch();
+            });
+
+            card.appendChild(posEl);
+            card.appendChild(sel);
+            rowDiv.appendChild(card);
+          });
+
+          pitchBoard.appendChild(rowDiv);
+        });
+      }
+
+      function renderStandings(tableData, weekLabel) {
+        tableWeekBadge.textContent = weekLabel;
+        const sorted = tableData.slice().sort(function (a, b) {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          const gdA = a.gf - a.ga;
+          const gdB = b.gf - b.ga;
+          if (gdB !== gdA) return gdB - gdA;
+          return b.gf - a.gf;
+        });
+
+        const fbRow = sorted.find(function (t) { return t.id === "fb"; });
+        const gsRow = sorted.find(function (t) { return t.id === "gs"; });
+        const fbRank = sorted.findIndex(function (t) { return t.id === "fb"; }) + 1;
+        const gsRank = sorted.findIndex(function (t) { return t.id === "gs"; }) + 1;
+        if (headerFbPts && fbRow) headerFbPts.textContent = fbRank + ". Fenerbahçe: " + fbRow.pts + " P";
+        if (headerGsPts && gsRow) headerGsPts.textContent = gsRank + ". Galatasaray: " + gsRow.pts + " P";
+
+        standingsBody.innerHTML = "";
+        sorted.forEach(function (t, idx) {
+          const tr = document.createElement("tr");
+          if (t.id === "fb") tr.className = "row-fb";
+          else if (t.id === "gs") tr.className = "row-gs";
+          else if (idx >= 15) tr.className = "row-rel";
+
+          const gd = t.gf - t.ga;
+          tr.innerHTML =
+            "<td class=\"col-rank\">" + (idx + 1) + "</td>" +
+            "<td class=\"team-col\">" + t.name + "</td>" +
+            "<td class=\"col-stat\">" + t.p + "</td>" +
+            "<td class=\"col-stat\">" + t.w + "</td>" +
+            "<td class=\"col-stat\">" + t.d + "</td>" +
+            "<td class=\"col-stat\">" + t.l + "</td>" +
+            "<td class=\"col-av\">" + (gd >= 0 ? "+" + gd : gd) + "</td>" +
+            "<td class=\"col-pts\">" + t.pts + "</td>";
+          standingsBody.appendChild(tr);
+        });
+      }
+
+      function checkChampionshipCondition() {
+        if (state.opponentId !== "goz") return false;
+        if (!state.isAway) return false;
+        return Object.keys(WINNING_LINEUP).every(function (pos) {
+          return state.lineup[pos] === WINNING_LINEUP[pos];
+        });
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function formatMin(m) {
+        if (m > 90) return "90+" + (m - 90) + "'";
+        return m + "'";
+      }
+
+      function buildMatchScript(isChampion, oppName, gsOppName) {
+        const L = state.lineup;
+        const isDirectDerby = state.opponentId === "gs";
+        const isKadikoy2010Trap = state.opponentId === "ts" && !state.isAway;
+
+        if (isKadikoy2010Trap) {
+          const trapEvents = [
+            { m: 1, type: "normal", whistle: "start", possOverride: 74, text: "Ülker Stadyumu'nda tarihi düdük çaldı! Fenerbahçe - Trabzonspor şampiyonluk finali başladı!" },
+            { m: 5, type: "normal", fbShot: 2, fbOn: 1, fbCorner: 1, fbXg: 0.34, possOverride: 76, text: "Fenerbahçe fırtına gibi başladı! " + L.CAM + " ve " + L.RW + " üst üste şutlarla Trabzonspor kalesini ablukaya aldı!" },
+            { m: 11, type: "normal", fbShot: 2, fbOn: 1, fbXg: 0.45, possOverride: 77, text: "BİRİNCİ DİREK! " + L.ST + " altıpas çizgisinden kafayı vurdu, top üst direkten oyun alanına geri döndü!" },
+            { m: 16, type: "goal-fb", fbGoal: 1, fbShot: 2, fbOn: 2, fbXg: 0.62, possOverride: 78, text: "GOOOOOL! " + L.LW + " sol kanattan fırtına gibi girdi, çaprazdan tavana astı! Fenerbahçe 1-0 önde, Kadıköy yıkılıyor!" },
+            { m: 23, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.28, possOverride: 77, text: "Şok gol... Trabzonspor ilk kez yarı sahayı geçti, kontratakta savunma arkasına sarktı ve skoru 1-1'e getirdi!" },
+            { m: 29, type: "gs-news", gsSet: 1, gsOppSet: 0, possOverride: 78, text: "RAMS Park'tan gol haberi: Galatasaray, " + gsOppName + " karşısında 1-0 öne geçti. Canlı tabloda liderlik Galatasaray'a geçti!" },
+            { m: 35, type: "normal", fbShot: 3, fbOn: 2, fbCorner: 2, fbXg: 0.58, possOverride: 79, text: "Tek kale futbol! " + L.CAM + " ve " + L.CM + " ceza sahası yayından bombaladı, Trabzonspor kalecisi iki mutlak golü çizgiden çıkardı!" },
+            { m: 42, type: "normal", fbShot: 2, fbOn: 1, fbXg: 0.49, possOverride: 79, text: "İKİNCİ DİREK! " + L.RW + " sağ çaprazdan plaseyi bıraktı, top uzak direğin içinden sekip kalecinin kucağında kaldı!" },
+            { m: 45, type: "normal", whistle: "half", possOverride: 78, text: "İlk yarı sona erdi: Fenerbahçe 1-1 Trabzonspor (Şut: 13-1, Topla Oynama: %78-%22). Kadıköy tek kale oynuyor!" },
+            { m: 51, type: "gs-news", gsSet: 2, gsOppSet: 1, possOverride: 79, text: "RAMS Park'ta goller var: Galatasaray 2-1 öne geçti! Fenerbahçe'ye şampiyonluk için tek bir gol şart!" },
+            { m: 57, type: "normal", fbShot: 3, fbOn: 2, fbCorner: 2, fbXg: 0.66, possOverride: 80, text: "İnanılmaz baskı! " + L.ST + " altıpas içinde boş kaleye dokundu, Trabzonspor stoperi topu çizgi üzerinden rövaşatayla çıkardı!" },
+            { m: 64, type: "normal", fbShot: 3, fbOn: 1, fbCorner: 2, fbXg: 0.54, possOverride: 80, text: "ÜÇÜNCÜ DİREK! " + L.CDM + " 28 metreden füze gönderdi, top çataldan geri döndü! Trabzonspor 11 kişiyle ceza sahasında!" },
+            { m: 72, type: "normal", fbShot: 3, fbOn: 2, fbCorner: 2, fbXg: 0.61, possOverride: 81, text: "Trabzonspor kalecisi hayatının maçını oynuyor! " + L.LW + " ve " + L.RB + "'nin arka arkaya şutlarını mucizevi şekilde çeldi!" },
+            { m: 80, type: "normal", fbShot: 3, fbOn: 1, fbCorner: 2, fbXg: 0.52, possOverride: 81, text: "DÖRDÜNCÜ DİREK! " + L.ST + " penaltı noktasından vurdu, yan direkten dönen topu savunma kornere attı! İnanılır gibi değil!" },
+            { m: 89, type: "normal", slowDelay: 2500, fbShot: 2, fbOn: 1, fbCorner: 1, fbXg: 0.35, possOverride: 82, text: "89. dakika! Zaman durdu... " + L.GK + " bile rakip yarı sahaya çıktı, Kadıköy nefesini tuttu, tek bir gol bekleniyor..." },
+            { m: 91, type: "normal", slowDelay: 2700, fbShot: 2, fbOn: 1, fbXg: 0.41, possOverride: 82, text: "90+1'... " + L.CAM + " ceza sahasına doldurdu, karambolde " + L.ST + " vurdu kalecinin göğsünden döndü!" },
+            { m: 92, type: "normal", slowDelay: 2900, fbShot: 1, fbCorner: 1, fbXg: 0.25, possOverride: 82, text: "90+2'... Tribünlerde bir hareketlenme var! Herkes kulağını kulaklıklara ve telefonlara dayadı..." },
+            { m: 93, type: "normal", slowDelay: 3100, whistle: "full", possOverride: 82, text: "90+3'... Kadıköy'de son düdük çaldı! Fenerbahçe 1-1 Trabzonspor! Oyuncular çimlere yığıldı ama tribünlerden bir anda dev bir uğultu yükseliyor!" },
+            { m: 94, type: "fake-champ", slowDelay: 3600, gsSet: 2, gsOppSet: 2, possOverride: 82, text: "RAMS PARK'TAN GOL HABERİ Mİ VAR?! 2-2 Mİ?! KADIKÖY AYAKTA! TARAFTARLAR SAHAYA İNİYOR, FENERBAHÇE ŞAMPİYON! SPİKER HAYKIRIYOR: \"İNANILMAZ BİR MUCİZE, 2-2 Mİ?!\"" },
+            { m: 96, type: "trap-correction", slowDelay: 1200, gsSet: 2, gsOppSet: 1, possOverride: 82, text: "DÜZELTME! YANLIŞ ANONS! RAMS PARK'TA GOL YOK, MAÇ 2-1 GALATASARAY ÜSTÜNLÜĞÜYLE BİTTİ! KADIKÖY'DE BÜYÜK SESSİZLİK, TARAFTARLAR ŞOKTA!" }
+          ];
+          return {
+            events: trapEvents,
+            finalFb: 1,
+            finalOpp: 1,
+            finalGs: 2,
+            finalGsOpp: 1,
+            heartbreakTitle: "Kadıköy'de Tarihi 1-1 & '2-2 mi?' Yanlış Anons Trajedisi"
+          };
+        }
+
+        if (isChampion) {
+          const champEvents = [
+            { m: 1, type: "normal", whistle: "start", text: "Gürsel Aksel Stadyumu'nda tarihi düdük çaldı! Göztepe - Fenerbahçe maçı başladı." },
+            { m: 5, type: "normal", fbCorner: 1, fbShot: 1, text: L.CDM + " orta sahada baskıyla topu kaptı, " + L.RW + " sağdan ortaladı; savunma kornere çeldi." },
+            { m: 10, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.24, text: L.CM + " ara pasıyla " + L.ST + "'yi buldu, sert şutu kaleci iki hamlede kontrol etti." },
+            { m: 15, type: "normal", oppShot: 1, oppCorner: 1, oppXg: 0.14, text: "Göztepe hızlı çıktı, " + L.RCB + " kritik müdahaleyle şutu kornere gönderdi." },
+            { m: 19, type: "gs-news", gsSet: 1, text: "RAMS Park'tan gol haberi: Galatasaray, " + gsOppName + " karşısında 1-0 öne geçti. Canlı tabloda liderlik el değiştirdi!" },
+            { m: 24, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.48, text: "GOOOOOL! " + L.CAM + " ceza yayı üzerinden sol ayağıyla köşeye bıraktı! Fenerbahçe İzmir'de 1-0 önde!" },
+            { m: 30, type: "normal", oppShot: 1, oppOn: 1, oppXg: 0.36, text: "Göztepe karşı karşıya pozisyonda! " + L.GK + " kalesinde devleşti ve mutlak golü çıkardı!" },
+            { m: 36, type: "normal", fbShot: 1, fbXg: 0.32, text: L.LB + " sol koridordan bindirdi, " + L.LW + " dar açıdan vurdu, top yan direkten döndü!" },
+            { m: 42, type: "normal", text: "Savunmada " + L.RCB + " ve " + L.LCB + " hava toplarında geçit vermiyor." },
+            { m: 45, type: "normal", whistle: "half", text: "İlk yarı sona erdi: Göztepe 0-1 Fenerbahçe." },
+            { m: 50, type: "normal", fbCorner: 1, fbShot: 1, fbOn: 1, fbXg: 0.22, text: L.RB + " sağ kanatta üst üste iki çalımla ceza sahasına sokuldu, ortasında " + L.ST + " kafayı vurdu." },
+            { m: 56, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.44, text: "Gol... Göztepe duran top karambolünde ağları buldu. Skor 1-1'e geldi, nefesler tutuldu!" },
+            { m: 61, type: "gs-news", gsSet: 2, text: "RAMS Park'ta Galatasaray farkı 2'ye çıkardı (2-0). Fenerbahçe'ye mutlaka gol lazım!" },
+            { m: 66, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.29, text: L.CDM + " ve " + L.CM + " tempoyu artırdı; " + L.CAM + " yay üzerinden vurdu, kaleci parmak ucuyla çeldi." },
+            { m: 72, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.62, text: "GOOOOOL! " + L.LW + " sol kanattan içeri kat etti, arka direkte " + L.ST + " tek vuruşla ağları sarstı! 1-2!" },
+            { m: 77, type: "var-drama", text: "VAR incelemesi tamamlandı: Gol temiz! Sarı-lacivertli tribünler ayakta!" },
+            { m: 83, type: "normal", oppShot: 1, oppXg: 0.18, text: "Göztepe tüm hatlarıyla yüklenirken " + L.GK + " yan topta topu tek yumrukla uzaklaştırdı." },
+            { m: 88, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.57, text: "GOOOOOL! Kontratakta " + L.CAM + " savunma arkasına bıraktı, " + L.RW + " plaseyle fişi çekti: 1-3!" },
+            { m: 93, type: "normal", text: "Uzatma dakikalarında top Fenerbahçe'de. Tüm Türkiye son düdüğü bekliyor..." },
+            { m: 95, type: "champ-end", whistle: "full", text: "MAÇ BİTTİ! FENERBAHÇE 85 PUANLA 2026–2027 TRENDYOL SÜPER LİG ŞAMPİYONU!" }
+          ];
+          return {
+            events: champEvents,
+            finalFb: 3,
+            finalOpp: 1,
+            finalGs: 2,
+            heartbreakTitle: ""
+          };
+        }
+
+        const g1 = randInt(8, 17);
+        const g2 = randInt(21, 31);
+        const g3 = randInt(34, 44);
+        const g4 = randInt(49, 60);
+        const g5 = randInt(63, 75);
+        const g6 = randInt(78, 86);
+        const lateDramaticMin = randInt(89, 96);
+        const ultraLateMin = randInt(92, 96);
+
+        const parallelScenarios = [
+          {
+            title: "90+ Kaleci Kafa Golü Yıkımı",
+            fbGoals: 1, oppGoals: 2, gsGoals: 2,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.45, text: "GOOOL! " + L.ST + " ceza sahasında dönüp vurdu, Fenerbahçe 1-0 öne geçti!" },
+              { m: g3, type: "gs-news", gsSet: 1, text: "RAMS Park'tan haber var: Galatasaray, " + gsOppName + " karşısında 1-0 öne geçti." },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.38, text: oppName + " hızlı hücumda savunma arkasına sarktı ve skoru 1-1'e getirdi." },
+              { m: g5, type: "normal", fbShot: 1, fbXg: 0.41, text: L.ST + " altıpastan vurdu, top üst direkten oyun alanına geri döndü! İnanılmaz an!" },
+              { m: g6, type: "gs-news", gsSet: 2, text: "RAMS Park'ta Galatasaray 2-0 yaptı! Fenerbahçe'ye şampiyonluk için tek gol yetecek." },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.52, text: "OLAMAZ! " + formatMin(lateDramaticMin) + " dakikada " + oppName + " kalecisi bile kornere geldi, karambolde kafayı vurdu ve top ağlarda! Spiker sesi titriyor: \"Son saniyede yıkım! Şampiyonluk gidiyor!\"" }
+            ]
+          },
+          {
+            title: "90+ VAR Penaltısı ve Panenka Dramı",
+            fbGoals: 1, oppGoals: 2, gsGoals: 1,
+            keyEvents: [
+              { m: g1, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.33, text: L.LW + " sol kanattan ortaladı, " + L.ST + "'nin kafasını kaleci çizgiden çıkardı." },
+              { m: g2, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.39, text: "GOOOL! " + L.CAM + " uzak köşeye nefis vurdu, Fenerbahçe 1-0 önde!" },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.31, text: oppName + " ceza sahası dışından sert şutla eşitliği yakaladı: 1-1." },
+              { m: g6, type: "gs-news", gsSet: 1, text: "RAMS Park'ta Galatasaray 1-0 öne geçti! Anlık puan durumunda Galatasaray zirveye çıktı!" },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.78, text: "ŞOK KARAR! " + formatMin(lateDramaticMin) + " dakikada " + oppName + " atağında hakem VAR monitörüne gitti ve elle oynama gerekçesiyle penaltı verdi! Top ağlarda: 1-2! Spiker haykırıyor: \"Bu nasıl bir final, tribünler buz kesti!\"" }
+            ]
+          },
+          {
+            title: "90+6' Milimetrik VAR Ofsayt İptali & RAMS Park Mucizesi",
+            fbGoals: 1, oppGoals: 1, gsGoals: 2,
+            keyEvents: [
+              { m: g1, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.35, text: oppName + " kornerden bulduğu golle 1-0 öne geçti. Tribünlerde büyük şaşkınlık!" },
+              { m: g3, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.51, text: "GOOOL! " + L.RW + " sıfıra inip çevirdi, " + L.ST + " dokundu: 1-1! Şimdi 1 gol daha lazım!" },
+              { m: g5, type: "gs-news", gsSet: 1, text: "RAMS Park'ta durum 1-1! Bu skorlarla Fenerbahçe hâlâ puan farkıyla lider!" },
+              { m: 92, type: "gs-news", gsSet: 2, text: "RAMS PARK YIKILIYOR! Galatasaray 90+2'de " + gsOppName + " karşısında frikikten 2-1 öne geçti! Fenerbahçe'ye acil gol şart!" },
+              { m: ultraLateMin, type: "var-drama", fbShot: 1, fbXg: 0.64, text: formatMin(ultraLateMin) + " dakikada " + L.ST + " topu ağlara gönderdi, sevinç yumağı oluştu... AMA BAYRAK HAVADA! VAR çizgisi 2 santimetre ofsayt dedi, gol iptal! Spiker: \"Santimetrelerle kaçan bir şampiyonluk!\"" }
+            ]
+          },
+          {
+            title: "90+ Barajdan Seken Frikik Yıkımı",
+            fbGoals: 2, oppGoals: 3, gsGoals: 1,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.42, text: "GOOOL! " + L.LW + " ceza sahasına dalıp köşeye bıraktı: 1-0!" },
+              { m: g2, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.37, text: oppName + " kontratakta yakaladı ve skoru 1-1 yaptı." },
+              { m: g3, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.49, text: "GOOOL! " + L.ST + " kafa vuruşuyla Fenerbahçe'yi yeniden öne geçirdi: 2-1!" },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.55, text: "Savunmada " + L.LCB + " ile " + L.GK + " anlaşmazlığı! " + oppName + " boş kaleye yuvarladı: 2-2!" },
+              { m: g6, type: "gs-news", gsSet: 1, text: "RAMS Park'tan gol sesi: Galatasaray 1-0 öne geçti! Fenerbahçe'ye galibiyet şart!" },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.14, text: "İNANILMAZ! " + formatMin(lateDramaticMin) + " dakikada " + oppName + " yay üzerinden frikik kazandı. Şut barajdan sekip " + L.GK + "'yi ters ayakta bıraktı: 2-3! Spiker: \"Top ağlara süzülürken zaman durdu!\"" }
+            ]
+          },
+          {
+            title: "90+ Geriden Oyun Kurarken Kayma Hatası",
+            fbGoals: 0, oppGoals: 1, gsGoals: 3,
+            keyEvents: [
+              { m: g1, type: "normal", fbShot: 1, fbXg: 0.52, text: L.ST + " kaleciyle karşı karşıya kaldı, topu direğin dibinden auta attı!" },
+              { m: g2, type: "gs-news", gsSet: 1, text: "RAMS Park'ta Galatasaray 1-0 önde." },
+              { m: g4, type: "normal", fbShot: 1, fbXg: 0.27, text: L.CAM + " frikikten 90'a gönderdi, top çataldan geri döndü!" },
+              { m: g5, type: "gs-news", gsSet: 2, text: "Galatasaray farkı 2'ye çıkardı (2-0). Beraberlik bile Fenerbahçe'ye yetmeyecek!" },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.68, text: "KÂBUS GİBİ SON! " + formatMin(lateDramaticMin) + " dakikada geriden oyun kurarken " + L.RCB + " ayağı kayıp düştü, " + oppName + " forveti 40 metreden boş kaleye yuvarladı: 0-1! Spiker: \"Kelimelerin bittiği an!\"" }
+            ]
+          },
+          {
+            title: "90+5' Altıpas Rövaşatası ile Gelen Kupa Kaybı",
+            fbGoals: 1, oppGoals: 2, gsGoals: 2,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.21, text: "GOOOL! " + L.CDM + " ceza sahası dışından füze gönderdi: 1-0!" },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.43, text: oppName + " penaltı noktasından sert vurdu ve eşitliği sağladı: 1-1." },
+              { m: g5, type: "gs-news", gsSet: 2, text: "RAMS Park'ta Galatasaray 2-1 öne geçti! Fenerbahçe'ye tek bir gol gerekiyor." },
+              { m: g6, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.58, text: L.LW + " çizgiden çevirdi, " + oppName + " savunması topu çizgi üzerinden rövaşatayla çıkardı!" },
+              { m: ultraLateMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.49, text: "TARİHİ ŞOK! " + formatMin(ultraLateMin) + " dakikada " + oppName + " uzun taç atışında altıpas içinde rövaşatayla topu tavana astı: 1-2! Spiker: \"Son saniye golüyle kupa ellerden kayıp gidiyor!\"" }
+            ]
+          },
+          {
+            title: "90+4' Osimhen Kafası & Çifte Direk Trajedisi",
+            fbGoals: 1, oppGoals: 1, gsGoals: 2,
+            keyEvents: [
+              { m: g2, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.44, text: "GOOOL! " + L.RW + " sağ çaprazdan uzak direğe bıraktı: 1-0!" },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.36, text: oppName + " duran topta kafayı vurdu ve skoru 1-1'e getirdi." },
+              { m: g6, type: "normal", fbShot: 2, fbXg: 0.61, text: "İNANILMAZ AN! Önce " + L.ST + " vurdu üst direkten döndü, seken topa " + L.CAM + " vurdu yan direkten dışarı gitti!" },
+              { m: 94, type: "gs-news", gsSet: 2, text: "RAMS PARK'TA DEPREM! Galatasaray 90+4'te Osimhen'in kafa golüyle " + gsOppName + " karşısında 2-1 öne geçti! Fenerbahçe beraberlikle yıkıldı!" }
+            ]
+          },
+          {
+            title: "90+5' Galatasaray Frikik Mucizesi",
+            fbGoals: 0, oppGoals: 0, gsGoals: 1,
+            keyEvents: [
+              { m: g2, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.49, text: L.ST + " penaltı noktasından vurdu, " + oppName + " kalecisi mucize bir kurtarış yaptı!" },
+              { m: g4, type: "normal", fbShot: 1, fbXg: 0.35, text: L.CAM + " frikikten 90'a gönderdi, top çataldan geri döndü!" },
+              { m: g6, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.44, text: L.LW + " karşı karşıya pozisyonda kaleciyi geçemedi, maç 0-0 devam ediyor." },
+              { m: ultraLateMin, type: "gs-news", gsSet: 1, text: "RAMS PARK'TA SON SANİYE GOLÜ! Galatasaray " + formatMin(ultraLateMin) + " dakikada " + gsOppName + " karşısında kazandığı frikikle 1-0 öne geçti! Fenerbahçe 0-0 berabere kalınca şampiyonluk Galatasaray'a gitti!" }
+            ]
+          }
+        ];
+
+        const derbyExclusiveScenarios = [
+          {
+            title: "90+ Derbi Kaleci Kafa Golü Yıkımı",
+            fbGoals: 1, oppGoals: 2, gsGoals: 0,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.46, text: "GOOOL! Derbide " + L.ST + " ceza sahasında dönüp vurdu, Fenerbahçe 1-0 öne geçti!" },
+              { m: g3, type: "normal", fbShot: 1, fbXg: 0.28, text: L.CAM + " yay üzerinden sert vurdu, top direği sıyırıp auta çıktı." },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.39, text: "Galatasaray hızlı hücumda savunma arkasına sarktı ve skoru 1-1'e getirdi." },
+              { m: g6, type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.34, text: L.RW + " sağ çaprazdan köşeye bıraktı, kaleci son anda parmak ucuyla çeldi." },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.54, text: "OLAMAZ! " + formatMin(lateDramaticMin) + " dakikada Galatasaray kalecisi bile kornere geldi, karambolde kafayı vurdu ve top ağlarda: 1-2! Spiker haykırıyor: \"Son saniye derbi golüyle şampiyonluk Galatasaray'ın!\"" }
+            ]
+          },
+          {
+            title: "90+6' Derbide Milimetrik VAR Ofsayt İptali",
+            fbGoals: 1, oppGoals: 2, gsGoals: 0,
+            keyEvents: [
+              { m: g2, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.37, text: "Galatasaray duran toptan golü buldu: 0-1. Tribünlerde büyük şok!" },
+              { m: g3, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.49, text: "GOOOL! " + L.LW + " sol kanattan içeri kat edip vurdu: 1-1! Fenerbahçe şampiyonluk için bastırıyor!" },
+              { m: 91, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.44, text: "90+1'de Galatasaray kontratakta Osimhen ile 1-2 öne geçti! Fenerbahçe'ye beraberlik bile yetmeyecek!" },
+              { m: ultraLateMin, type: "var-drama", fbShot: 1, fbXg: 0.65, text: formatMin(ultraLateMin) + " dakikada " + L.ST + " derbide topu ağlara gönderdi... AMA BAYRAK HAVADA! VAR çizgisi 2 santimetre ofsayt dedi, gol iptal! Spiker: \"Santimetrelerle kaçan bir şampiyonluk!\"" }
+            ]
+          },
+          {
+            title: "90+ Derbi VAR Penaltısıyla Gelen Şok",
+            fbGoals: 1, oppGoals: 2, gsGoals: 0,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.41, text: "GOOOL! " + L.CAM + " derbide uzak köşeye nefis bıraktı, Fenerbahçe 1-0 önde!" },
+              { m: g4, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.33, text: "Galatasaray ceza sahası dışından sert şutla eşitliği sağladı: 1-1." },
+              { m: g6, type: "normal", fbShot: 2, fbXg: 0.56, text: "İNANILMAZ AN! " + L.ST + " vurdu üst direkten döndü, seken topa " + L.RW + " vurdu yan direkten dışarı gitti!" },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.79, text: "ŞOK KARAR! " + formatMin(lateDramaticMin) + " dakikada hakem VAR monitörüne gitti ve elle oynama gerekçesiyle Galatasaray lehine penaltı verdi! Top ağlarda: 1-2! Spiker: \"Derbide son saniye yıkımı!\"" }
+            ]
+          },
+          {
+            title: "90+4' Derbide Barajdan Seken Frikik Trajedisi",
+            fbGoals: 2, oppGoals: 3, gsGoals: 0,
+            keyEvents: [
+              { m: g1, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.39, text: "GOOOL! " + L.LW + " ceza sahasına girip köşeye bıraktı: 1-0!" },
+              { m: g2, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.35, text: "Galatasaray hızlı hücumda skoru 1-1 yaptı." },
+              { m: g4, type: "goal-fb", fbGoal: 1, fbShot: 1, fbOn: 1, fbXg: 0.48, text: "GOOOL! " + L.ST + " kafa vuruşuyla Fenerbahçe'yi yeniden öne geçirdi: 2-1!" },
+              { m: g5, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.40, text: "Galatasaray beraberliği yakaladı: 2-2." },
+              { m: lateDramaticMin, type: "goal-opp", oppGoal: 1, oppShot: 1, oppOn: 1, oppXg: 0.16, text: "İNANILMAZ! " + formatMin(lateDramaticMin) + " dakikada Galatasaray yay üzerinden frikik kazandı. Şut barajdan sekip " + L.GK + "'yi ters ayakta bıraktı: 2-3!" }
+            ]
+          }
+        ];
+
+        const chosen = isDirectDerby ? pick(derbyExclusiveScenarios) : pick(parallelScenarios);
+
+        const fillerTemplates = [
+          { type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.19, text: L.CM + " uzak mesafeden sert vurdu, kaleci köşeden kornere çeldi." },
+          { type: "normal", fbCorner: 1, fbShot: 1, fbXg: 0.16, text: L.CAM + " korneri ön direğe kesti, " + L.RCB + "'nin kafası az farkla üstten auta gitti." },
+          { type: "normal", oppShot: 1, oppOn: 1, oppXg: 0.22, text: oppName + " tehlikeli geldi, " + L.GK + " ayağıyla mutlak bir golü önledi!" },
+          { type: "normal", fbShot: 1, fbXg: 0.15, text: L.RW + " sağ kanattan içeri kat edip plase denedi, top savunmadan sekti." },
+          { type: "normal", oppCorner: 1, text: L.LB + " kritik bir kayarak müdahaleyle " + oppName + " kontratağını kesti." },
+          { type: "normal", fbShot: 1, fbOn: 1, fbXg: 0.24, text: L.LW + " sol çaprazdan sert vurdu, kaleci yumruklarıyla uzaklaştırdı." },
+          { type: "normal", text: L.CDM + " orta alanda ikili mücadeleyi kazanıp takımını hızla hücuma çıkardı." },
+          { type: "normal", fbCorner: 1, fbShot: 1, fbXg: 0.18, text: L.RB + " son çizgiye indi, ortasında " + L.ST + " yükseldi ancak savunma araya girdi." },
+          { type: "normal", oppShot: 1, fbXg: 0.05, oppXg: 0.17, text: oppName + " ceza yayı üzerinden şansını denedi, top üstten auta çıktı." }
+        ];
+
+        const occupiedMinutes = new Set([1, 45, 97].concat(chosen.keyEvents.map(function (e) { return e.m; })));
+        const endSummaryText = isDirectDerby
+          ? "SON DÜDÜK ÇALDI! Derbiyi kazanan Galatasaray 84 puanla 2026–2027 Trendyol Süper Lig Şampiyonu oldu!"
+          : "SON DÜDÜK ÇALDI! Fenerbahçe puan kaybetti, Galatasaray 84 puanla şampiyonluğunu ilan etti!";
+
+        const timeline = [
+          { m: 1, type: "normal", whistle: "start", text: isDirectDerby ? "Dev derbide tarihi düdük çaldı! Fenerbahçe - Galatasaray şampiyonluk finali başladı." : "Son hafta mücadelesi başladı! Fenerbahçe şampiyonluk için sahada." },
+          { m: 45, type: "normal", whistle: "half", text: "İlk yarı sona erdi. İkinci 45 dakikada şampiyonluk düğümü çözülecek!" }
+        ].concat(chosen.keyEvents).concat([
+          { m: 97, type: "heartbreak-end", whistle: "full", text: endSummaryText }
+        ]);
+
+        let fillerIdx = 0;
+        for (let min = 4; min <= 89; min += 6) {
+          const candidate = min + randInt(0, 2);
+          if (!occupiedMinutes.has(candidate) && candidate !== 45) {
+            occupiedMinutes.add(candidate);
+            const tpl = fillerTemplates[fillerIdx % fillerTemplates.length];
+            fillerIdx++;
+            timeline.push(Object.assign({ m: candidate }, tpl));
+          }
+        }
+
+        timeline.sort(function (a, b) { return a.m - b.m; });
+
+        return {
+          events: timeline,
+          finalFb: chosen.fbGoals,
+          finalOpp: chosen.oppGoals,
+          finalGs: chosen.gsGoals,
+          finalGsOpp: 0,
+          heartbreakTitle: chosen.title
+        };
+      }
+
+      function computeFinalStandings(finalFb, finalOpp, finalGs, finalGsOpp) {
+        syncGsOpponent();
+        const gsOppGoals = typeof finalGsOpp === "number" ? finalGsOpp : 0;
+        const clone = BASE_TABLE.map(function (t) { return Object.assign({}, t); });
+        const fb = clone.find(function (t) { return t.id === "fb"; });
+        const gs = clone.find(function (t) { return t.id === "gs"; });
+        const opp = clone.find(function (t) { return t.id === state.opponentId; });
+
+        fb.p += 1;
+        opp.p += 1;
+        fb.gf += finalFb;
+        fb.ga += finalOpp;
+        opp.gf += finalOpp;
+        opp.ga += finalFb;
+
+        if (finalFb > finalOpp) {
+          fb.w += 1;
+          fb.pts += 3;
+          opp.l += 1;
+        } else if (finalFb < finalOpp) {
+          opp.w += 1;
+          opp.pts += 3;
+          fb.l += 1;
+        } else {
+          fb.d += 1;
+          fb.pts += 1;
+          opp.d += 1;
+          opp.pts += 1;
+        }
+
+        if (state.opponentId !== "gs" && state.gsOpponentId) {
+          const gsOpp = clone.find(function (t) { return t.id === state.gsOpponentId; });
+          gs.p += 1;
+          gsOpp.p += 1;
+          gs.gf += finalGs;
+          gs.ga += gsOppGoals;
+          gsOpp.gf += gsOppGoals;
+          gsOpp.ga += finalGs;
+          if (finalGs > gsOppGoals) {
+            gs.w += 1;
+            gs.pts += 3;
+            gsOpp.l += 1;
+          } else if (finalGs === gsOppGoals) {
+            gs.d += 1;
+            gs.pts += 1;
+            gsOpp.d += 1;
+            gsOpp.pts += 1;
+          } else {
+            gsOpp.w += 1;
+            gsOpp.pts += 3;
+            gs.l += 1;
+          }
+        }
+
+        const excludedIds = ["fb", "gs", state.opponentId];
+        if (state.gsOpponentId) excludedIds.push(state.gsOpponentId);
+
+        const others = clone.filter(function (t) {
+          return excludedIds.indexOf(t.id) === -1;
+        });
+
+        for (let i = 0; i < others.length; i += 2) {
+          const home = others[i];
+          const away = others[i + 1];
+          if (!home || !away) continue;
+          const hg = randInt(0, 3);
+          const ag = randInt(0, 2);
+          home.p += 1;
+          away.p += 1;
+          home.gf += hg;
+          home.ga += ag;
+          away.gf += ag;
+          away.ga += hg;
+          if (hg > ag) {
+            home.w += 1;
+            home.pts += 3;
+            away.l += 1;
+          } else if (hg < ag) {
+            away.w += 1;
+            away.pts += 3;
+            home.l += 1;
+          } else {
+            home.d += 1;
+            home.pts += 1;
+            away.d += 1;
+            away.pts += 1;
+          }
+        }
+
+        return clone;
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const pieces = [];
+        for (let i = 0; i < 160; i++) {
+          pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            w: randInt(7, 13),
+            h: randInt(10, 18),
+            color: Math.random() > 0.5 ? "#ffed00" : "#0b244b",
+            vy: Math.random() * 3.5 + 2.2,
+            vx: (Math.random() - 0.5) * 2.5,
+            rot: Math.random() * 360
+          });
+        }
+
+        let frames = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 4;
+            if (p.y > canvas.height) p.y = -20;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 260) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        draw();
+      }
+
+      function startSimulation() {
+        if (state.running) return;
+        if (state.timer) clearTimeout(state.timer);
+
+        // Kullanıcı etkileşimi sırasında ses bağlamını başlat
+        getAudioContext();
+
+        syncGsOpponent();
+        state.running = true;
+        btnStartSim.disabled = true;
+        btnStartSim.textContent = "MAÇ OYNANIYOR...";
+        heartbreakModal.classList.remove("active");
+
+        const opp = BASE_TABLE.find(function (t) { return t.id === state.opponentId; });
+        const gsOpp = state.gsOpponentId
+          ? BASE_TABLE.find(function (t) { return t.id === state.gsOpponentId; })
+          : null;
+        const isChampion = checkChampionshipCondition();
+        const isDirectDerby = state.opponentId === "gs";
+        const script = buildMatchScript(isChampion, opp.name, gsOpp ? gsOpp.name : "");
+
+        simBox.classList.add("active");
+        resultBanner.className = "result-banner";
+        resultBanner.innerHTML = "";
+        eventFeed.innerHTML = "";
+
+        sbHomeName.textContent = state.isAway ? opp.name.toUpperCase() : "FENERBAHÇE";
+        sbAwayName.textContent = state.isAway ? "FENERBAHÇE" : opp.name.toUpperCase();
+
+        if (isDirectDerby) {
+          parallelBar.style.display = "none";
+        } else {
+          parallelBar.style.display = "flex";
+          gsMatchLabel.textContent = "RAMS Park (Canlı): Galatasaray - " + gsOpp.name;
+        }
+
+        let fbGoals = 0;
+        let oppGoals = 0;
+        let gsGoals = 0;
+        let gsOppGoals = 0;
+        let fbShots = 0;
+        let oppShots = 0;
+        let fbOn = 0;
+        let oppOn = 0;
+        let fbCorners = 0;
+        let oppCorners = 0;
+        let fbXg = 0;
+        let oppXg = 0;
+
+        sbScore.textContent = "0 - 0";
+        gsLiveScore.textContent = "0 - 0";
+        sbClock.textContent = "1'";
+        statPoss.textContent = "%58 - %42";
+        statShots.textContent = "0 - 0";
+        statOnTarget.textContent = "0 - 0";
+        statCorners.textContent = "0 - 0";
+        statXg.textContent = "0.00 - 0.00";
+        updateLiveStandingsBar(0, 0, 0, isDirectDerby, 0);
+
+        let idx = 0;
+        function step() {
+          if (idx >= script.events.length) {
+            state.running = false;
+            btnStartSim.disabled = false;
+            btnStartSim.textContent = "YENİDEN SİMÜLE ET";
+            const updatedTable = computeFinalStandings(
+              script.finalFb,
+              script.finalOpp,
+              script.finalGs,
+              script.finalGsOpp
+            );
+            renderStandings(updatedTable, "34. Hafta (Sezon Sonu)");
+            return;
+          }
+
+          const ev = script.events[idx];
+          idx++;
+
+          if (ev.whistle === "start") {
+            playWhistle(false);
+            playStadiumRoar(1.1, 0.14);
+          } else if (ev.whistle === "half") {
+            playWhistle(false);
+          } else if (ev.whistle === "full") {
+            playWhistle(true);
+          }
+
+          if (ev.fbGoal) {
+            fbGoals += ev.fbGoal;
+            playFbGoalSound();
+          }
+          if (ev.oppGoal) {
+            oppGoals += ev.oppGoal;
+            playStadiumRoar(0.85, 0.12);
+          }
+          if (typeof ev.gsSet === "number") {
+            gsGoals = ev.gsSet;
+          }
+          if (typeof ev.gsOppSet === "number") {
+            gsOppGoals = ev.gsOppSet;
+          }
+          if (ev.fbShot) fbShots += ev.fbShot;
+          if (ev.oppShot) oppShots += ev.oppShot;
+          if (ev.fbOn) fbOn += ev.fbOn;
+          if (ev.oppOn) oppOn += ev.oppOn;
+          if (ev.fbCorner) fbCorners += ev.fbCorner;
+          if (ev.oppCorner) oppCorners += ev.oppCorner;
+          if (ev.fbXg) fbXg += ev.fbXg;
+          if (ev.oppXg) oppXg += ev.oppXg;
+
+          const minLabel = formatMin(ev.m);
+          sbClock.textContent = minLabel;
+          sbScore.textContent = state.isAway
+            ? oppGoals + " - " + fbGoals
+            : fbGoals + " - " + oppGoals;
+          gsLiveScore.textContent = gsGoals + " - " + gsOppGoals;
+
+          updateLiveStandingsBar(fbGoals, oppGoals, gsGoals, isDirectDerby, gsOppGoals);
+
+          const fbPoss = ev.possOverride
+            ? ev.possOverride
+            : Math.min(68, Math.max(52, 56 + (fbShots - oppShots)));
+          statPoss.textContent = state.isAway
+            ? "%" + (100 - fbPoss) + " - %" + fbPoss
+            : "%" + fbPoss + " - %" + (100 - fbPoss);
+          statShots.textContent = state.isAway
+            ? oppShots + " - " + fbShots
+            : fbShots + " - " + oppShots;
+          statOnTarget.textContent = state.isAway
+            ? oppOn + " - " + fbOn
+            : fbOn + " - " + oppOn;
+          statCorners.textContent = state.isAway
+            ? oppCorners + " - " + fbCorners
+            : fbCorners + " - " + oppCorners;
+          statXg.textContent = state.isAway
+            ? oppXg.toFixed(2) + " - " + fbXg.toFixed(2)
+            : fbXg.toFixed(2) + " - " + oppXg.toFixed(2);
+
+          const item = document.createElement("div");
+          const itemClass = ev.type === "fake-champ"
+            ? "goal-fb"
+            : ev.type === "trap-correction"
+              ? "goal-opp"
+              : ev.type;
+          item.className = "feed-item " + itemClass;
+          item.innerHTML = "<span class=\"feed-min\">" + minLabel + "</span><span>" + ev.text + "</span>";
+          eventFeed.prepend(item);
+
+          if (ev.type === "fake-champ") {
+            resultBanner.className = "result-banner champ";
+            resultBanner.innerHTML =
+              "<h3>🏆 ŞAMPİYON FENERBAHÇE! (2-2 BİLGİSİ) 🏆</h3>" +
+              "<p>RAMS Park'tan gelen 2-2 gol haberiyle Kadıköy sahaya indi! Fenerbahçe 83 puan ve ikili averajla şampiyonluğunu kutluyor!</p>";
+            playFbGoalSound();
+            launchConfetti();
+          } else if (ev.type === "trap-correction") {
+            playGlitchStaticSound();
+            playHeartbreakSound();
+
+            resultBanner.className = "result-banner heartbreak";
+            resultBanner.innerHTML =
+              "<h3>💔 YANLIŞ ANONS! ŞAMPİYONLUK SON SANİYEDE KAÇTI!</h3>" +
+              "<p style=\"font-weight:800;color:#fdb912;margin-bottom:4px;\">Senaryo: " + script.heartbreakTitle + "</p>" +
+              "<p>Kadıköy'de 4 direk ve 28 şutla 1-1 berabere kalan Fenerbahçe 83 puanda kaldı; RAMS Park'ta 2-1 kazanan Galatasaray 84 puanla şampiyon oldu!</p>";
+
+            modalScenarioTag.textContent = script.heartbreakTitle;
+            modalSubtitle.innerHTML =
+              "<strong>Maç Sonucu:</strong> Fenerbahçe 1 - 1 Trabzonspor (Tek Kale • 4 Direk)<br>" +
+              "<strong>RAMS Park Gerçeği:</strong> Galatasaray 2 - 1 " + (gsOpp ? gsOpp.name : "Çorum FK") + "<br>" +
+              "Tribünler <strong>\"2-2 mi?\"</strong> anonsuyla sahaya inip şampiyonluğu kutlarken yayın düzeltmesiyle yıkıldı! Fenerbahçe <strong>83 puanla</strong> 2. sırada kaldı, <strong>Galatasaray 84 puanla</strong> şampiyon oldu.";
+            heartbreakModal.classList.add("active");
+          } else if (ev.type === "champ-end") {
+            const L = state.lineup;
+            resultBanner.className = "result-banner champ";
+            resultBanner.innerHTML =
+              "<h3>🏆 ŞAMPİYON FENERBAHÇE! 🏆</h3>" +
+              "<p>İmkansızı başardın! İzmir'deki tarihi 3-1'lik zaferle 85 puana ulaşan Fenerbahçe, 2026–2027 Trendyol Süper Lig Şampiyonu oldu!</p>" +
+              "<div class=\"newspaper-card\">" +
+                "<div class=\"np-masthead\"><span>ÖZEL ŞAMPİYONLUK BASKISI</span><span>34. HAFTA FİNALİ • 85 PUAN</span></div>" +
+                "<div class=\"np-title\">FENERBAHÇE POSTASI</div>" +
+                "<div class=\"np-kicker\">TARİH YAZILDI • KUPA KADIKÖY'E GELİYOR</div>" +
+                "<div class=\"np-headline\">KADIKÖY'DEN İZMİR'E ALTIN DESTAN: ŞAMPİYON FENERBAHÇE!</div>" +
+                "<div class=\"np-columns\">" +
+                  "<div>Gürsel Aksel Stadyumu'nda <strong>" + L.CAM + " (24')</strong>, <strong>" + L.ST + " (72')</strong> ve <strong>" + L.RW + " (88')</strong>'nin golleriyle Göztepe'yi 3-1 deviren Sarı-Lacivertliler, son haftaya 1 puan önde girdiği yarışı 85 puanla zirvede tamamlayarak tarihi bir zafere imza attı.</div>" +
+                  "<div class=\"np-box\"><strong>ŞAMPİYON İLK 11:</strong><br>" +
+                    L.GK + ", " + L.RB + ", " + L.RCB + ", " + L.LCB + ", " + L.LB + ", " +
+                    L.CDM + ", " + L.CM + ", " + L.CAM + ", " + L.RW + ", " + L.LW + ", " + L.ST +
+                  "</div>" +
+                "</div>" +
+              "</div>";
+            playFbGoalSound();
+            launchConfetti();
+          } else if (ev.type === "heartbreak-end") {
+            const finalScoreStr = state.isAway
+              ? opp.name + " " + script.finalOpp + " - " + script.finalFb + " Fenerbahçe"
+              : "Fenerbahçe " + script.finalFb + " - " + script.finalOpp + " " + opp.name;
+            const fbFinalPts = script.finalFb === script.finalOpp ? 83 : 82;
+
+            playHeartbreakSound();
+
+            resultBanner.className = "result-banner heartbreak";
+            resultBanner.innerHTML =
+              "<h3>💔 SON HAFTA ŞAMPİYONLUĞU KAYBETTİN!</h3>" +
+              "<p style=\"font-weight:800;color:#fdb912;margin-bottom:4px;\">Senaryo: " + script.heartbreakTitle + "</p>" +
+              "<p>Fenerbahçe son haftada " + fbFinalPts + " puanda kaldı; Galatasaray 84 puanla şampiyon oldu.</p>";
+
+            modalScenarioTag.textContent = script.heartbreakTitle;
+            modalSubtitle.innerHTML =
+              "<strong>Maç Sonucu:</strong> " + finalScoreStr + "<br>" +
+              "Fenerbahçe sezonu <strong>" + fbFinalPts + " puanla</strong> 2. sırada tamamladı, <strong>Galatasaray 84 puanla</strong> şampiyon oldu.";
+            heartbreakModal.classList.add("active");
+          }
+          const extraPause = ev.slowDelay
+            ? ev.slowDelay
+            : (ev.type === "goal-fb" || ev.type === "goal-opp" || ev.type === "gs-news" || ev.type === "var-drama"
+              ? state.speedMs * 1.45
+              : state.speedMs);
+
+          state.timer = setTimeout(step, extraPause);
+        }
+
+        step();
+      }
+
+      function resetSimulationToStart() {
+        if (state.timer) {
+          clearTimeout(state.timer);
+          state.timer = null;
+        }
+        state.running = false;
+        heartbreakModal.classList.remove("active");
+        simBox.classList.remove("active");
+        resultBanner.className = "result-banner";
+        resultBanner.innerHTML = "";
+        eventFeed.innerHTML = "";
+        sbScore.textContent = "0 - 0";
+        gsLiveScore.textContent = "0 - 0";
+        sbClock.textContent = "0'";
+        btnStartSim.disabled = false;
+        btnStartSim.textContent = "SON HAFTA MAÇINI BAŞLAT";
+        renderStandings(BASE_TABLE, "33. Hafta Sonu");
+        updateMatchBanner();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      btnToggleSound.addEventListener("click", function () {
+        state.soundOn = !state.soundOn;
+        if (state.soundOn) {
+          btnToggleSound.classList.remove("muted");
+          btnToggleSound.textContent = "🔊 Ses Açık";
+          playWhistle(false);
+        } else {
+          btnToggleSound.classList.add("muted");
+          btnToggleSound.textContent = "🔇 Ses Kapalı";
+        }
+      });
+
+      btnModalRetry.addEventListener("click", resetSimulationToStart);
+
+      opponentSelect.addEventListener("change", function (e) {
+        state.opponentId = e.target.value;
+        updateMatchBanner();
+      });
+
+      btnHome.addEventListener("click", function () {
+        state.isAway = false;
+        updateMatchBanner();
+      });
+
+      btnAway.addEventListener("click", function () {
+        state.isAway = true;
+        updateMatchBanner();
+      });
+
+      document.getElementById("btnRandomLineup").addEventListener("click", function () {
+        const used = new Set();
+        Object.keys(SQUAD_POOL).forEach(function (pos) {
+          const candidates = SQUAD_POOL[pos].filter(function (p) { return !used.has(p); });
+          const chosen = candidates.length ? pick(candidates) : SQUAD_POOL[pos][0];
+          used.add(chosen);
+          state.lineup[pos] = chosen;
+        });
+        renderPitch();
+      });
+
+      document.getElementById("btnResetLineup").addEventListener("click", function () {
+        state.lineup = Object.assign({}, INITIAL_LINEUP);
+        renderPitch();
+      });
+
+      document.querySelectorAll(".speed-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".speed-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.speedMs = Number(btn.dataset.speed);
+        });
+      });
+
+      btnStartSim.addEventListener("click", startSimulation);
+
+      function initApp() {
+        try {
+          renderOpponents();
+          updateMatchBanner();
+          renderPitch();
+          renderStandings(BASE_TABLE, "33. Hafta Sonu");
+        } catch (err) {
+          console.error("Başlatma hatası:", err);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
