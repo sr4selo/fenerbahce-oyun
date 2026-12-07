@@ -1,4 +1,4 @@
-name: Build Android AAB
+name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -43,14 +43,13 @@ jobs:
                   f.write(s + addon)
           '
 
-      - name: Build Release AAB
+      - name: Build Debug APK
         run: |
           cd android
-          ./gradlew bundleRelease
+          ./gradlew assembleDebug
 
-      - name: Upload AAB Artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: fenerbahce-2027-aab
-          path: android/app/build/outputs/bundle/release/*.aab
-
+          name: fenerbahce-2027-apk
+          path: android/app/build/outputs/apk/debug/*.apk
